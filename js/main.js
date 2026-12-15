@@ -37,7 +37,7 @@ var CATS = [
 var WA = '77067363780';
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var S = { tab: 'body', sel: {} };
+  var S = { tab: 'body', sel: {}, more: {} };
   var brand = $('pfBrand'), model = $('pfModel'), year = $('pfYear');
   BRANDS.forEach(function (b) { brand.add(new Option(b[0], b[0])); });
   for (var y = 2026; y >= 2012; y--) year.add(new Option(String(y), String(y)));
@@ -46,7 +46,7 @@ var WA = '77067363780';
   function fillModels() {
     var ms = models();
     model.innerHTML = '';
-    model.add(new Option(brand.value ? (ms.length ? 'Выберите модель' : 'Укажите ниже') : 'Сначала марку', ''));
+    model.add(new Option(brand.value ? (ms.length ? 'Выбрать' : 'Укажите ниже') : '—', ''));
     ms.forEach(function (m) { model.add(new Option(m, m)); });
     model.disabled = !ms.length;
   }
@@ -98,10 +98,18 @@ var WA = '77067363780';
     });
     var cat = CATS.find(function (c) { return c.id === S.tab; });
     var chips = $('pfChips'); chips.innerHTML = '';
-    cat.items.forEach(function (it) {
+    var mobile = window.matchMedia('(max-width: 640px)').matches, LIMIT = 8, hiddenN = 0;
+    cat.items.forEach(function (it, idx) {
       var k = cat.name + ': ' + it;
+      if (mobile && !S.more[cat.id] && idx >= LIMIT && !S.sel[k]) { hiddenN++; return; }
       chips.appendChild(chip(it, !!S.sel[k], function () { S.sel[k] = !S.sel[k]; $('pfError').hidden = true; render(); }));
     });
+    if (mobile && cat.items.length > LIMIT) {
+      var more = document.createElement('button'); more.type = 'button'; more.className = 'pf-more';
+      more.textContent = S.more[cat.id] ? 'Свернуть' : 'Показать ещё ' + hiddenN;
+      more.onclick = function () { S.more[cat.id] = !S.more[cat.id]; render(); };
+      if (S.more[cat.id] || hiddenN) chips.appendChild(more);
+    }
     var list = $('pfSelList'); list.innerHTML = '';
     ks.forEach(function (k) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'pf-sel';
@@ -125,11 +133,24 @@ var WA = '77067363780';
     $('pfSummary').hidden = true; $('pfSent').hidden = false;
   };
   $('pfReset').onclick = function () {
-    S = { tab: 'body', sel: {} };
+    S = { tab: 'body', sel: {}, more: {} };
     ['pfVin', 'pfCustom', 'pfOther', 'pfName', 'pfPhone', 'pfComment'].forEach(function (id) { $(id).value = ''; });
     brand.value = ''; year.value = ''; fillModels();
     $('pfSummary').hidden = false; $('pfSent').hidden = true; render();
   };
+  var bar = $('pfBar'), req = document.getElementById('request'), sendBtn = $('pfSend');
+  if (bar && req && 'IntersectionObserver' in window) {
+    var inReq = false, sendVisible = false;
+    var upd = function () { bar.hidden = !(inReq && !sendVisible) || !$('pfSent').hidden; };
+    new IntersectionObserver(function (e) { inReq = e[0].isIntersecting; upd(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(req);
+    new IntersectionObserver(function (e) { sendVisible = e[0].isIntersecting; upd(); }).observe(sendBtn);
+    $('pfBarSend').onclick = function () {
+      var err = error();
+      if (err) { $('pfError').textContent = err; $('pfError').hidden = false; $('pfSummary').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      sendBtn.click(); bar.hidden = true;
+    };
+  }
+  window.addEventListener('resize', function () { render(); });
   fillModels(); render();
 
   // Yofer kit form

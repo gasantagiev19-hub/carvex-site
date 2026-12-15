@@ -68,3 +68,28 @@ input, select, textarea, button { font: inherit; }
 @media (max-width: 420px) {
   .hs-dots { top: 8px; bottom: auto; right: 6px; }
 }
+
+/* Mobile: compact lists */
+.swipe-hint { display: none; }
+.pf-more { grid-column: 1 / -1; min-height: 42px; border-radius: 10px; border: 1px dashed #3A3E45; background: transparent; color: #F2F2F0; font-weight: 700; font-size: 14px; cursor: pointer; }
+.pf-bar { font-family: Manrope, system-ui, sans-serif; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(13,14,16,0.96); border-top: 1px solid #2A2D33; font-size: 14px; color: #C9CCD1; }
+.pf-bar .btn-wa { min-height: 46px; padding: 0 16px; font-size: 15px; border: 0; cursor: pointer; white-space: nowrap; }
+.pf-bar span { white-space: nowrap; }
+@media (min-width: 641px) { .pf-bar { display: none !important; } }
+@media (max-width: 640px) {
+  .swipe-hint { display: block; font-size: 13px; color: #A3A7AE; }
+  .gallery, .kits-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px !important; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar, .kits-grid::-webkit-scrollbar { display: none; }
+  .gallery > img { flex: 0 0 72%; width: 72% !important; scroll-snap-align: start; }
+  .kits-grid > div { flex: 0 0 78%; scroll-snap-align: start; }
+  .pf-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pf-chip { min-height: 42px; padding: 8px 10px; font-size: 13px; gap: 8px; line-height: 1.25; }
+  .pf-chip .pf-box { width: 14px; height: 14px; }
+  .pf-chip.on .pf-box::after { left: 3px; top: 0; }
+  .pf-tabs { flex-wrap: nowrap; align-self: stretch; }
+  .pf-tab { flex: 1; padding: 0 6px; font-size: 14px; }
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pf-grid .pf-label { font-size: 13px; }
+  .pf-grid .pf-input { font-size: 15px; padding: 0 10px; }
+  .pf-card { gap: 16px; }
+}

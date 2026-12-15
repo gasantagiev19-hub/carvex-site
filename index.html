@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div style="background: #0D0E10; color: #F2F2F0; font-family: Manrope, system-ui, sans-serif; font-size: 17px; line-height: 1.55; min-width: 0">
@@ -88,7 +88,8 @@
 </div>
 <a href="#contacts" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid #3A3E45; color: #F2F2F0; font-weight: 700; text-decoration: none; font-size: 15px">Узнать цену на мою модель</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
+<span class="swipe-hint" style="margin-bottom: -28px">Листайте → все комплекты</span>
+<div class="kits-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
 <img loading="lazy" decoding="async" src="img/camry80-34.jpg" alt="Toyota Camry 80 с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 58%; display: block; background: #F4F4F4">
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
@@ -139,8 +140,8 @@
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 500">Наши работы</h3><span style="color: #A3A7AE; font-size: 15px">Toyota Camry · Li Auto L9 · Zeekr 001 · Zeekr X</span></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 24px; font-weight: 500">Наши работы</h3><span style="color: #A3A7AE; font-size: 15px">Toyota Camry · Li Auto L9 · Zeekr 001 · Zeekr X</span><span class="swipe-hint">Листайте →</span></div>
+<div class="gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <img loading="lazy" decoding="async" src="img/camry80-front.jpg" alt="Toyota Camry 80 с обвесом Yofer, вид спереди" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 55%; border-radius: 16px; display: block; background: #F4F4F4">
 <img loading="lazy" decoding="async" src="img/camry80-rear.jpg" alt="Toyota Camry 80 с обвесом Yofer, вид сзади" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 55%; border-radius: 16px; display: block; background: #F4F4F4">
 <img loading="lazy" decoding="async" src="img/camry80-bumper.jpg" alt="Передний бампер Yofer крупным планом" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 60%; border-radius: 16px; display: block; background: #F4F4F4">
@@ -187,9 +188,9 @@
 <div class="pf-card">
 <div class="pf-step"><span class="pf-num">1</span><h3>Автомобиль</h3></div>
 <div class="pf-grid">
-<label class="pf-label">Марка<select id="pfBrand" class="pf-input"><option value="">Выберите марку</option></select></label>
-<label class="pf-label">Модель<select id="pfModel" class="pf-input" disabled><option value="">Сначала марку</option></select></label>
-<label class="pf-label">Год выпуска<select id="pfYear" class="pf-input"><option value="">Выберите год</option></select></label>
+<label class="pf-label">Марка<select id="pfBrand" class="pf-input"><option value="">Выбрать</option></select></label>
+<label class="pf-label">Модель<select id="pfModel" class="pf-input" disabled><option value="">—</option></select></label>
+<label class="pf-label">Год выпуска<select id="pfYear" class="pf-input"><option value="">Выбрать</option></select></label>
 <label class="pf-label">VIN-код (если знаете)<input id="pfVin" class="pf-input" type="text" maxlength="17" placeholder="17 символов" style="letter-spacing: 0.06em; text-transform: uppercase"></label>
 </div>
 <label class="pf-label" id="pfCustomWrap" hidden>Укажите марку и модель<input id="pfCustom" class="pf-input" type="text" placeholder="Например: Dongfeng Aeolus Shine Max"></label>
@@ -288,6 +289,7 @@
 </div>
 </footer>
 </div>
-<script src="js/main.js?v=5"></script>
+<div class="pf-bar" id="pfBar" hidden><span>Деталей: <b class="pfCount">0</b></span><button type="button" id="pfBarSend" class="btn-wa">Отправить в WhatsApp</button></div>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
