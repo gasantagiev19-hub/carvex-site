@@ -145,3 +145,22 @@ var WA = '77067363780';
   yf.forEach(function (id) { var el = $(id); if (el) { el.oninput = yHref; el.onchange = yHref; } });
   if ($('yWa')) yHref();
 })();
+
+// Hero slider
+(function () {
+  var root = document.getElementById('heroSlider'); if (!root) return;
+  var slides = root.querySelectorAll('.hs-slide'), dots = root.querySelectorAll('.hs-dot'), i = 0, timer = null;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    for (var k = 0; k < slides.length; k++) { slides[k].classList.toggle('on', k === i); dots[k].classList.toggle('on', k === i); dots[k].setAttribute('aria-selected', k === i ? 'true' : 'false'); }
+  }
+  function start() { stop(); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 4000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  Array.prototype.forEach.call(dots, function (d, k) { d.onclick = function () { show(k); start(); }; });
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; start(); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  start();
+})();
