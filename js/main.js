@@ -207,3 +207,41 @@ var WA = '77067363780';
     update();
   });
 })();
+
+// Lightbox for kit photos and gallery
+(function () {
+  var lb = document.getElementById('lb'); if (!lb) return;
+  var img = lb.querySelector('.lb-img'), cap = lb.querySelector('.lb-cap'), list = [], i = 0, lastFocus = null;
+  function show(n) {
+    i = (n + list.length) % list.length;
+    var el = list[i]; img.src = el.currentSrc || el.src; img.alt = el.alt;
+    cap.textContent = el.alt + (list.length > 1 ? '  ·  ' + (i + 1) + ' / ' + list.length : '');
+    lb.querySelector('.lb-prev').hidden = lb.querySelector('.lb-next').hidden = list.length < 2;
+  }
+  function open(group, n) {
+    list = group; lastFocus = document.activeElement; show(n);
+    lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    lb.querySelector('.lb-close').focus();
+  }
+  function close() { lb.hidden = true; img.src = ''; document.documentElement.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  function bind(container, imgs) {
+    imgs.forEach(function (el, n) {
+      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+      el.addEventListener('click', function () { open(imgs, n); });
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(imgs, n); } });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.ks-track'), function (t) { bind(t, Array.prototype.slice.call(t.querySelectorAll('img'))); });
+  var g = document.querySelector('.gallery'); if (g) bind(g, Array.prototype.slice.call(g.querySelectorAll('img')));
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = function (e) { e.stopPropagation(); show(i - 1); };
+  lb.querySelector('.lb-next').onclick = function (e) { e.stopPropagation(); show(i + 1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'ArrowRight') show(i + 1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40 && list.length > 1) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
