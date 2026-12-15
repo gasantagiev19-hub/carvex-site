@@ -185,3 +185,25 @@ var WA = '77067363780';
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   start();
 })();
+
+// Kit card photo sliders
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.ks'), function (ks) {
+    var track = ks.querySelector('.ks-track'), dots = ks.querySelectorAll('.ks-dot'), count = ks.querySelector('.ks-count');
+    var prev = ks.querySelector('.ks-prev'), next = ks.querySelector('.ks-next'), n = dots.length, cur = 0;
+    function idx() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+    function update() {
+      cur = Math.min(n - 1, Math.max(0, idx()));
+      for (var k = 0; k < n; k++) dots[k].classList.toggle('on', k === cur);
+      if (count) count.textContent = (cur + 1) + ' / ' + n;
+      prev.disabled = cur === 0; next.disabled = cur === n - 1;
+      var nx = track.children[cur + 1]; if (nx && nx.loading === 'lazy') nx.loading = 'eager';
+    }
+    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    prev.onclick = function () { go(cur - 1); };
+    next.onclick = function () { go(cur + 1); };
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener('resize', function () { track.scrollLeft = cur * track.clientWidth; });
+    update();
+  });
+})();

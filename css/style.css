@@ -93,3 +93,18 @@ input, select, textarea, button { font: inherit; }
   .pf-grid .pf-input { font-size: 15px; padding: 0 10px; }
   .pf-card { gap: 16px; }
 }
+
+/* Kit card photo slider */
+.ks { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #1E2125; overflow: hidden; }
+.ks-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.ks-track::-webkit-scrollbar { display: none; }
+.ks-track img { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; display: block; }
+.ks-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(13,14,16,0.7); color: #F2F2F0; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.ks-prev { left: 8px; } .ks-next { right: 8px; }
+.ks:hover .ks-btn, .ks-btn:focus-visible { opacity: 1; }
+.ks-btn[disabled] { opacity: 0 !important; pointer-events: none; }
+.ks-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.ks-dot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.6); box-shadow: 0 0 2px rgba(0,0,0,0.5); transition: all 0.25s; }
+.ks-dot.on { width: 16px; background: #ea3737; }
+.ks-count { position: absolute; top: 8px; right: 8px; padding: 2px 8px; border-radius: 10px; background: rgba(13,14,16,0.7); color: #F2F2F0; font-size: 12px; font-weight: 700; }
+@media (hover: none) { .ks-btn { opacity: 0.85; width: 32px; height: 32px; } }

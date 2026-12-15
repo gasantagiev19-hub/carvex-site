@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <div style="background: #0D0E10; color: #F2F2F0; font-family: Manrope, system-ui, sans-serif; font-size: 17px; line-height: 1.55; min-width: 0">
@@ -91,7 +91,11 @@
 <span class="swipe-hint" style="margin-bottom: -28px">Листайте → все комплекты</span>
 <div class="kits-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img loading="lazy" decoding="async" src="img/camry80-34.jpg" alt="Toyota Camry 80 с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 58%; display: block; background: #F4F4F4">
+<div class="ks" aria-roledescription="карусель" aria-label="Фото Toyota Camry 80">
+<div class="ks-track"><img loading="lazy" decoding="async" src="img/camry80-34.jpg" alt="Toyota Camry 80 с обвесом Yofer, вид три четверти" style="object-position: 50% 58%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry80-front.jpg" alt="Toyota Camry 80 с обвесом Yofer, вид спереди" style="object-position: 50% 55%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry80-rear.jpg" alt="Toyota Camry 80 с обвесом Yofer, вид сзади" style="object-position: 50% 55%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry80-bumper.jpg" alt="Toyota Camry 80 с обвесом Yofer, передний бампер крупно" style="object-position: 50% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry80-fog.jpg" alt="Toyota Camry 80 с обвесом Yofer, воздухозаборник крупно" style="object-position: 50% 55%; object-fit: cover; background: #F4F4F4"></div>
+<button type="button" class="ks-btn ks-prev" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ks-btn ks-next" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ks-dots"><span class="ks-dot on"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span></div>
+<span class="ks-count">1 / 5</span>
+</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A7AE">Комплект обвеса</div>
 <div style="font-weight: 700; font-size: 21px; line-height: 1.25">Toyota Camry 80</div>
@@ -101,7 +105,11 @@
 </div>
 </div>
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img loading="lazy" decoding="async" src="img/camry70-side.jpg" alt="Toyota Camry 70 с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 70%; display: block; background: #F4F4F4">
+<div class="ks" aria-roledescription="карусель" aria-label="Фото Toyota Camry 70">
+<div class="ks-track"><img loading="lazy" decoding="async" src="img/camry70-side.jpg" alt="Toyota Camry 70 с обвесом Yofer, вид сбоку" style="object-position: 50% 70%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry70-34.jpg" alt="Toyota Camry 70 с обвесом Yofer, вид три четверти" style="object-position: 40% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/camry70-wheel.jpg" alt="Toyota Camry 70 с обвесом Yofer, губа и колесо" style="object-position: 70% 60%; object-fit: cover; background: #F4F4F4"></div>
+<button type="button" class="ks-btn ks-prev" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ks-btn ks-next" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ks-dots"><span class="ks-dot on"></span><span class="ks-dot"></span><span class="ks-dot"></span></div>
+<span class="ks-count">1 / 3</span>
+</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A7AE">Комплект обвеса</div>
 <div style="font-weight: 700; font-size: 21px; line-height: 1.25">Toyota Camry 70</div>
@@ -111,7 +119,11 @@
 </div>
 </div>
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img loading="lazy" decoding="async" src="img/li9-34.jpg" alt="Li Auto L9 с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; display: block; background: #F4F4F4">
+<div class="ks" aria-roledescription="карусель" aria-label="Фото Li Auto L9">
+<div class="ks-track"><img loading="lazy" decoding="async" src="img/li9-34.jpg" alt="Li Auto L9 с обвесом Yofer, вид три четверти" style="object-position: 50% 45%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/li9-front.jpg" alt="Li Auto L9 с обвесом Yofer, вид спереди" style="object-position: 50% 40%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/li9-rear34.jpg" alt="Li Auto L9 с обвесом Yofer, вид сзади три четверти" style="object-position: 50% 50%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/li9-rear2.jpg" alt="Li Auto L9 с обвесом Yofer, вид сзади" style="object-position: 50% 55%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/li9-spoiler.jpg" alt="Li Auto L9 с обвесом Yofer, спойлер крупно" style="object-position: 50% 50%; object-fit: cover; background: #F4F4F4"></div>
+<button type="button" class="ks-btn ks-prev" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ks-btn ks-next" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ks-dots"><span class="ks-dot on"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span></div>
+<span class="ks-count">1 / 5</span>
+</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A7AE">Комплект обвеса</div>
 <div style="font-weight: 700; font-size: 21px; line-height: 1.25">Li Auto L9</div>
@@ -120,7 +132,11 @@
 </div>
 </div>
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img loading="lazy" decoding="async" src="img/zeekr001-34.jpg" alt="Zeekr 001 с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%; display: block; background: #F4F4F4">
+<div class="ks" aria-roledescription="карусель" aria-label="Фото Zeekr 001">
+<div class="ks-track"><img loading="lazy" decoding="async" src="img/zeekr001-34.jpg" alt="Zeekr 001 с обвесом Yofer, вид три четверти" style="object-position: 50% 62%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekr001-front.jpg" alt="Zeekr 001 с обвесом Yofer, вид спереди" style="object-position: 50% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekr001-side34.jpg" alt="Zeekr 001 с обвесом Yofer, вид сбоку" style="object-position: 50% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekr001-rear.jpg" alt="Zeekr 001 с обвесом Yofer, вид сзади" style="object-position: 45% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekr001-lip.jpg" alt="Zeekr 001 с обвесом Yofer, губа крупно" style="object-position: 50% 55%; object-fit: cover; background: #F4F4F4"></div>
+<button type="button" class="ks-btn ks-prev" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ks-btn ks-next" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ks-dots"><span class="ks-dot on"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span></div>
+<span class="ks-count">1 / 5</span>
+</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A7AE">Комплект обвеса</div>
 <div style="font-weight: 700; font-size: 21px; line-height: 1.25">Zeekr 001</div>
@@ -130,7 +146,11 @@
 </div>
 </div>
 <div style="background: #16181B; border: 1px solid #2A2D33; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<img loading="lazy" decoding="async" src="img/zeekrx-rear.jpg" alt="Zeekr X с обвесом Yofer" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 60%; display: block; background: #F4F4F4">
+<div class="ks" aria-roledescription="карусель" aria-label="Фото Zeekr X">
+<div class="ks-track"><img loading="lazy" decoding="async" src="img/zeekrx-rear.jpg" alt="Zeekr X с обвесом Yofer, вид сзади" style="object-position: 50% 60%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekrx-side.jpg" alt="Zeekr X с обвесом Yofer, вид сбоку" style="object-position: 50% 55%; object-fit: contain; background: #FFFFFF"><img loading="lazy" decoding="async" src="img/zeekrx-spoiler.jpg" alt="Zeekr X с обвесом Yofer, спойлер" style="object-position: 50% 50%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekrx-spoiler2.jpg" alt="Zeekr X с обвесом Yofer, спойлер крупно" style="object-position: 60% 50%; object-fit: cover; background: #F4F4F4"><img loading="lazy" decoding="async" src="img/zeekrx-kit.jpg" alt="Zeekr X с обвесом Yofer, комплект деталей" style="object-position: 50% 50%; object-fit: contain; background: #FFFFFF"></div>
+<button type="button" class="ks-btn ks-prev" aria-label="Предыдущее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ks-btn ks-next" aria-label="Следующее фото"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ks-dots"><span class="ks-dot on"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span><span class="ks-dot"></span></div>
+<span class="ks-count">1 / 5</span>
+</div>
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A7AE">Комплект обвеса</div>
 <div style="font-weight: 700; font-size: 21px; line-height: 1.25">Zeekr X</div>
@@ -290,6 +310,6 @@
 </footer>
 </div>
 <div class="pf-bar" id="pfBar" hidden><span>Деталей: <b class="pfCount">0</b></span><button type="button" id="pfBarSend" class="btn-wa">Отправить в WhatsApp</button></div>
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
