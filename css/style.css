@@ -65,3 +65,6 @@ input, select, textarea, button { font: inherit; }
   header img { height: 24px !important; }
   header a[aria-label] { gap: 8px !important; }
 }
+@media (max-width: 420px) {
+  .hs-dots { top: 8px; bottom: auto; right: 6px; }
+}
