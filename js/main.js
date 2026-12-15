@@ -39,6 +39,7 @@ var WA = '77067363780';
   var $ = function (id) { return document.getElementById(id); };
   var S = { tab: 'body', sel: {}, more: {} };
   var brand = $('pfBrand'), model = $('pfModel'), year = $('pfYear');
+  if (!brand) return;
   BRANDS.forEach(function (b) { brand.add(new Option(b[0], b[0])); });
   for (var y = 2026; y >= 2012; y--) year.add(new Option(String(y), String(y)));
 
@@ -151,9 +152,15 @@ var WA = '77067363780';
     };
   }
   window.addEventListener('resize', function () { render(); });
+  var pre = document.body.getAttribute('data-brand');
+  if (pre) { brand.value = pre; }
   fillModels(); render();
 
-  // Yofer kit form
+})();
+
+// Yofer kit form
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
   var yf = ['yName', 'yPhone', 'yModel', 'yYear', 'yWish'];
   function yHref() {
     var v = function (id) { return $(id).value.trim(); };
