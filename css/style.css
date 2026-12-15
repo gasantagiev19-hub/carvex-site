@@ -60,3 +60,8 @@ input, select, textarea, button { font: inherit; }
   header a[aria-label] { gap: 10px !important; }
   footer span { flex-wrap: wrap; }
 }
+
+@media (max-width: 360px) {
+  header img { height: 24px !important; }
+  header a[aria-label] { gap: 8px !important; }
+}

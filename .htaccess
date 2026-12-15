@@ -1,0 +1,6 @@
+# Страница всегда свежая, css/js/картинки кэшируются (версия в ?v= меняется при обновлении)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
