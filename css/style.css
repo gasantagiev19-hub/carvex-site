@@ -188,3 +188,9 @@ input, select, textarea, button { font: inherit; }
   .model-card h3 { font-size: 15px; }
   .model-card p + p { display: none; }
 }
+@media (max-width: 640px) {
+  .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .brand-tile { padding: 12px 10px; }
+  .brand-tile b { font-size: 13px; }
+  .brand-tile span { display: none; }
+}

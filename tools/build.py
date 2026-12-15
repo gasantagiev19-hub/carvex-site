@@ -7,11 +7,22 @@ import json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://carvex-yofer.kz'
-INDEX = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+INDEX = None
 H2 = 'margin: 0; font-family: Unbounded, sans-serif; font-size: 34px; line-height: 1.15'
 EYE = 'font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #ea3737; font-weight: 700'
 WA = 'https://wa.me/77067363780'
-V = re.search(r'style\.css\?v=(\d+)', INDEX).group(1)
+
+
+def update_index():
+    global INDEX
+    p = os.path.join(ROOT, 'index.html')
+    t = open(p, encoding='utf-8').read()
+    grid = ''.join(f'<a class="brand-tile" href="/zapchasti-{b["slug"]}/"><b>{b["name"]}</b><span>{b["alt"].split(",")[0]}</span></a>' for b in BRANDS)
+    foot = ''.join(f'<a href="/zapchasti-{b["slug"]}/">Запчасти {b["name"]}</a>' for b in BRANDS) + '<a href="/obvesy-yofer/">Обвесы Yofer</a>'
+    t = re.sub(r'<!--BRANDGRID-->.*?<!--/BRANDGRID-->', '<!--BRANDGRID-->' + grid + '<!--/BRANDGRID-->', t, flags=re.S)
+    t = re.sub(r'<!--FOOTLINKS-->.*?<!--/FOOTLINKS-->', '<!--FOOTLINKS-->' + foot + '<!--/FOOTLINKS-->', t, flags=re.S)
+    open(p, 'w', encoding='utf-8').write(t)
+    INDEX = t
 
 
 def block(name):
@@ -19,13 +30,6 @@ def block(name):
     return m.group(1)
 
 
-HEADER = block('HEADER')
-REQUEST = block('REQUEST')
-ORDER = block('ORDER')
-CONTACTS = block('CONTACTS')
-KITS = block('KITS')
-FOOTER = INDEX[INDEX.index('<!--FOOTER-->') + len('<!--FOOTER-->'):INDEX.index('</body>')]
-HEAD_COMMON = INDEX[INDEX.index('<meta name="theme-color"'):INDEX.index('</head>')]
 
 CATS = {
     'Кузов': ['передний бампер', 'задний бампер', 'решётка радиатора', 'капот', 'крылья', 'двери', 'крышка багажника', 'подкрылки', 'усилитель бампера', 'зеркала'],
@@ -35,11 +39,11 @@ CATS = {
 POP = ['Передний бампер', 'Фара', 'Капот', 'Задний фонарь', 'Крыло переднее', 'Задний бампер', 'Решётка радиатора', 'Амортизатор', 'Рычаг передний']
 
 BRANDS = [
-    dict(slug='li-auto', name='Li Auto', alt='LiXiang, Лисян, Ли Авто', data='Li Auto', photo='li9-34',
+    dict(slug='li-auto', name='Li Auto', alt='LiXiang, Лисян, Ли Авто', data='Li Auto',
          models=[('L6', 'кроссовер'), ('L7', 'пятиместный кроссовер'), ('L8', 'шестиместный кроссовер'), ('L9', 'флагманский кроссовер'), ('MEGA', 'минивэн'), ('i6', 'электрокроссовер'), ('i8', 'электрокроссовер')],
          intro='Li Auto (LiXiang, «Лисян») — одни из самых популярных гибридных кроссоверов в Казахстане. Привозим новые кузовные детали, оптику и ходовую для Li L6, L7, L8 и L9: бамперы, крылья, капоты, фары, задние фонари и светодиодную «монобровь», пневмостойки и рычаги.',
          extra=('Есть ли обвесы на Li Auto?', 'Да, на Li Auto L9 ставим обвесы Yofer в сборе. Смотрите <a href="/obvesy-yofer/">обвесы Yofer</a>.')),
-    dict(slug='zeekr', name='Zeekr', alt='Зикр, Зекр', data='Zeekr', photo='zeekr001-34',
+    dict(slug='zeekr', name='Zeekr', alt='Зикр, Зекр', data='Zeekr',
          models=[('001', 'лифтбек, 2021–2023 и с 2024 года'), ('007', 'седан'), ('007 GT', 'универсал'), ('009', 'минивэн'), ('X', 'компактный кроссовер'), ('7X', 'кроссовер'), ('Mix', 'минивэн'), ('9X', 'кроссовер')],
          intro='Новые запчасти для Zeekr 001, 007, 009, X и 7X под заказ: бамперы, крышки багажника, капоты, фары и задние фонари, рычаги и амортизаторы. Для Zeekr 001 учитываем поколение — 2021–2023 и с 2024 года, поэтому лучше подбирать по VIN.',
          extra=('Есть ли обвесы на Zeekr?', 'Да, на Zeekr 001 и Zeekr X ставим обвесы Yofer в сборе. Смотрите <a href="/obvesy-yofer/">обвесы Yofer</a>.')),
@@ -83,7 +87,73 @@ BRANDS = [
          models=[('Omoda C5', 'кроссовер'), ('Omoda S5', 'седан'), ('Omoda E5', 'электрокроссовер'), ('Jaecoo J7', 'кроссовер'), ('Jaecoo J8', 'кроссовер')],
          intro='Новые запчасти Omoda C5, S5, E5 и Jaecoo J7, J8: кузовные детали, оптика и ходовая под заказ с подбором по VIN.',
          extra=None),
+    dict(slug='voyah', name='Voyah', alt='Воя, Вояж', data='Voyah',
+         models=[('Free', 'кроссовер'), ('Dream', 'минивэн'), ('Passion', 'седан'), ('Courage', 'кроссовер')],
+         intro='Новые запчасти Voyah Free, Dream, Passion и Courage под заказ: бамперы, капоты, крылья, фары и фонари, детали подвески. Подбор по VIN, доставка по Казахстану.',
+         extra=None),
+    dict(slug='aito', name='Aito', alt='Аито, Seres', data='Aito',
+         models=[('M5', 'кроссовер'), ('M7', 'кроссовер'), ('M8', 'кроссовер'), ('M9', 'кроссовер')],
+         intro='Запчасти Aito M5, M7, M8 и M9 под заказ: кузовные детали, оптика и ходовая. Подбираем по VIN с учётом года и комплектации.',
+         extra=None),
+    dict(slug='xiaomi', name='Xiaomi', alt='Сяоми', data='Xiaomi',
+         models=[('SU7', 'седан'), ('YU7', 'кроссовер')],
+         intro='Новые запчасти Xiaomi SU7 и YU7: бамперы, капот, крылья, фары, фонари, рычаги и амортизаторы — под заказ с подбором по VIN.',
+         extra=None),
+    dict(slug='xpeng', name='Xpeng', alt='Сяопэн', data='Xpeng',
+         models=[('G6', 'кроссовер'), ('G9', 'кроссовер'), ('P7', 'седан'), ('X9', 'минивэн'), ('Mona M03', 'седан')],
+         intro='Запчасти Xpeng G6, G9, P7, X9 и Mona M03 под заказ: кузов, оптика и ходовая для электромобилей Xpeng.',
+         extra=None),
+    dict(slug='nio', name='Nio', alt='Нио', data='Nio',
+         models=[('ES6', 'кроссовер'), ('ES8', 'кроссовер'), ('ET5', 'седан'), ('EC6', 'кроссовер-купе')],
+         intro='Новые запчасти Nio ES6, ES8, ET5 и EC6: бамперы, капоты, фары, фонари и детали подвески под заказ.',
+         extra=None),
+    dict(slug='denza', name='Denza', alt='Денза', data='Denza',
+         models=[('D9', 'минивэн'), ('N7', 'кроссовер'), ('N9', 'кроссовер'), ('Z9 GT', 'универсал')],
+         intro='Запчасти Denza D9, N7, N9 и Z9 GT под заказ: кузовные детали, оптика и ходовая. Подбор по VIN.',
+         extra=None),
+    dict(slug='avatr', name='Avatr', alt='Аватр', data='Avatr',
+         models=[('07', 'кроссовер'), ('11', 'кроссовер'), ('12', 'лифтбек')],
+         intro='Новые запчасти Avatr 07, 11 и 12: бамперы, крылья, фары, фонари, рычаги и амортизаторы — под заказ.',
+         extra=None),
+    dict(slug='leapmotor', name='Leapmotor', alt='Липмотор', data='Leapmotor',
+         models=[('C10', 'кроссовер'), ('C11', 'кроссовер'), ('C16', 'кроссовер'), ('B10', 'кроссовер')],
+         intro='Запчасти Leapmotor C10, C11, C16 и B10 под заказ: кузов, оптика и ходовая с подбором по VIN.',
+         extra=None),
+    dict(slug='lynk-co', name='Lynk & Co', alt='Линк энд Ко', data='Lynk & Co',
+         models=[('01', 'кроссовер'), ('05', 'кроссовер-купе'), ('06', 'кроссовер'), ('08', 'кроссовер'), ('09', 'кроссовер'), ('900', 'кроссовер')],
+         intro='Новые запчасти Lynk & Co 01, 05, 06, 08 и 09: бамперы, капоты, фары, фонари и детали подвески под заказ.',
+         extra=None),
+    dict(slug='gac', name='GAC', alt='ГАК, Trumpchi', data='GAC',
+         models=[('GS3', 'кроссовер'), ('GS8', 'кроссовер'), ('Emkoo', 'кроссовер'), ('Empow', 'седан'), ('M8', 'минивэн')],
+         intro='Запчасти GAC GS3, GS8, Emkoo, Empow и M8 под заказ: кузовные детали, оптика и ходовая.',
+         extra=None),
+    dict(slug='jac', name='JAC', alt='Джак', data='JAC',
+         models=[('JS4', 'кроссовер'), ('JS6', 'кроссовер'), ('J7', 'лифтбек'), ('T8 Pro', 'пикап')],
+         intro='Новые запчасти JAC JS4, JS6, J7 и T8 Pro: бамперы, фары, фонари, рычаги и амортизаторы под заказ.',
+         extra=None),
+    dict(slug='kaiyi', name='Kaiyi', alt='Кайи', data='Kaiyi',
+         models=[('E5', 'седан'), ('X3 Pro', 'кроссовер'), ('X7', 'кроссовер')],
+         intro='Запчасти Kaiyi E5, X3 Pro и X7 под заказ: кузов, оптика и ходовая с подбором по VIN.',
+         extra=None),
+    dict(slug='great-wall', name='Great Wall', alt='Грейт Волл', data='Great Wall',
+         models=[('Poer', 'пикап'), ('Wingle 7', 'пикап')],
+         intro='Новые запчасти Great Wall Poer и Wingle 7: бамперы, решётки, фары, фонари и детали подвески пикапов — под заказ.',
+         extra=None),
+    dict(slug='livan', name='Livan', alt='Ливан', data='Livan',
+         models=[('X3 Pro', 'кроссовер'), ('X6 Pro', 'кроссовер')],
+         intro='Запчасти Livan X3 Pro и X6 Pro под заказ: кузовные детали, оптика и ходовая.',
+         extra=None),
 ]
+BRANDS.sort(key=lambda b: b['name'].lower())
+
+update_index()
+HEADER = block('HEADER')
+REQUEST = block('REQUEST')
+ORDER = block('ORDER')
+CONTACTS = block('CONTACTS')
+KITS = block('KITS')
+FOOTER = INDEX[INDEX.index('<!--FOOTER-->') + len('<!--FOOTER-->'):INDEX.index('</body>')]
+HEAD_COMMON = INDEX[INDEX.index('<meta name="theme-color"'):INDEX.index('</head>')]
 
 
 def head(title, desc, path, image, ld):
@@ -264,6 +334,10 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n'
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+    ll = open(os.path.join(ROOT, 'llms.txt'), encoding='utf-8').read()
+    lst = ''.join(f'- [Запчасти {b["name"]}]({SITE}/zapchasti-{b["slug"]}/)\n' for b in BRANDS)
+    ll = re.sub(r'(?s)(## Запчасти \(Carvex\)\n.*?\n\n).*?(\n## Обвесы Yofer)', lambda m: m.group(1) + lst + m.group(2), ll)
+    open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(ll)
     print('pages:', len(pages))
 
 
