@@ -78,7 +78,7 @@ input, select, textarea, button { font: inherit; }
 @media (min-width: 641px) { .pf-bar { display: none !important; } }
 @media (max-width: 640px) {
   .swipe-hint { display: block; font-size: 13px; color: #A3A7AE; }
-  .gallery, .kits-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px !important; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .gallery, .kits-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; gap: 12px !important; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .gallery::-webkit-scrollbar, .kits-grid::-webkit-scrollbar { display: none; }
   .gallery > img { flex: 0 0 72%; width: 72% !important; scroll-snap-align: start; }
   .kits-grid > div { flex: 0 0 78%; scroll-snap-align: start; }
